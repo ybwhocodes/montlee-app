@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import { ArrowUp, Scale, TrendingUp } from '@lucide/vue';
 import Heading from '@/components/Heading.vue';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ArrowDown, ArrowUp, Scale, TrendingUp } from '@lucide/vue';
 
 defineOptions({ layout: { breadcrumbs: [{ title: 'Analitik', href: '/analytics' }] } });
 
