@@ -1,0 +1,49 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3';
+import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from '@/components/ui/card';
+import { home } from '@/routes';
+
+defineProps<{
+    title?: string;
+    description?: string;
+}>();
+</script>
+
+<template>
+    <div
+        class="flex min-h-svh flex-col items-center justify-center bg-gradient-to-br from-surface via-background to-secondary-container/30 px-4 py-8 sm:px-6 lg:px-8"
+    >
+        <div class="flex w-full max-w-[420px] flex-col gap-6">
+            <Link
+                :href="home()"
+                class="flex items-center gap-2 self-center font-medium text-primary"
+            >
+                <div class="flex h-9 w-9 items-center justify-center">
+                    <AppLogoIcon class="size-9" />
+                </div>
+                <span class="text-xl font-bold tracking-tight">MontLee</span>
+            </Link>
+
+            <div class="flex flex-col gap-6">
+                <Card class="overflow-hidden rounded-2xl border-outline-variant/50 bg-white/95 shadow-xl shadow-primary/5 backdrop-blur">
+                    <CardHeader class="px-6 pt-8 pb-0 text-center sm:px-10">
+                        <CardTitle class="text-xl font-bold text-primary">{{ title }}</CardTitle>
+                        <CardDescription class="text-on-surface-variant">
+                            {{ description }}
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent class="px-6 py-8 sm:px-10">
+                        <slot />
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
+    </div>
+</template>
