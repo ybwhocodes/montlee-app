@@ -46,21 +46,30 @@ const hasPhotos = computed(() =>
 );
 
 function formatFileSize(bytes: number): string {
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    if (bytes < 1024) {
+        return bytes + ' B';
+    }
+
+    if (bytes < 1024 * 1024) {
+        return (bytes / 1024).toFixed(1) + ' KB';
+    }
+
     return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
 }
 
 async function handleFileChange(e: Event) {
     const input = e.target as HTMLInputElement;
+
     if (input.files) {
         for (const file of Array.from(input.files)) {
             if (file.size > 5 * 1024 * 1024) {
                 alert('Foto terlalu besar. Maksimal 5MB per foto.');
                 continue;
             }
+
             uploadedFiles.value.push(file);
         }
+
         updateModel();
     }
 }
@@ -89,17 +98,23 @@ function stopCamera() {
         tracks.forEach(track => track.stop());
         videoRef.value.srcObject = null;
     }
+
     isCameraActive.value = false;
 }
 
 function takePicture() {
-    if (!videoRef.value || !canvasRef.value) return;
+    if (!videoRef.value || !canvasRef.value) {
+        return;
+    }
     
-    const context = canvasRef.getContext('2d');
-    if (!context) return;
+    const context = canvasRef.value.getContext('2d');
+
+    if (!context) {
+        return;
+    }
     
     context.drawImage(videoRef.value, 0, 0, 640, 480);
-    const dataUrl = canvasRef.toDataURL('image/jpeg', 0.8);
+    const dataUrl = canvasRef.value.toDataURL('image/jpeg', 0.8);
     capturedPhotos.value.push(dataUrl);
     stopCamera();
     updateModel();
@@ -115,7 +130,7 @@ function removeUploadedFile(index: number) {
     updateModel();
 }
 
-function removeLegacyPhoto(url: string) {
+function removeLegacyPhoto() {
     // Remove legacy photo and keep only new ones
     uploadedFiles.value = [];
     capturedPhotos.value = [];
@@ -152,7 +167,7 @@ watch(() => [uploadedFiles.value.length, capturedPhotos.value.length], () => {
             <div v-if="existingUrl && uploadedFiles.length === 0 && capturedPhotos.length === 0" class="relative group">
                 <img :src="existingUrl" alt="Foto panen" class="rounded-lg object-cover h-32 w-full" />
                 <button 
-                    @click="removeLegacyPhoto(existingUrl)"
+                    @click="removeLegacyPhoto()"
                     class="absolute top-1 right-1 p-1 rounded-full bg-red-500 text-white opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                     <X class="h-4 w-4" />

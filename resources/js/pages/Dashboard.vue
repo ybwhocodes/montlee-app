@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
+import { Users as UsersIcon, Fish, Map, Wheat, Box, Scale } from '@lucide/vue';
 import Heading from '@/components/Heading.vue';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users as UsersIcon, Fish, Map, Activity, Wheat, Box, HeartPulse, Scale } from '@lucide/vue';
-import { dashboard } from '@/routes';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { dashboard } from '@/routes';
 
 defineOptions({ layout: { breadcrumbs: [{ title: 'Beranda', href: dashboard() }] } });
 
@@ -54,6 +54,7 @@ const activityPeriod = ref<'daily' | 'monthly'>('daily');
 
 const activityData = computed(() => {
     const rows = activityPeriod.value === 'daily' ? props.dailyActivity : props.monthlyActivity;
+
     return rows.map((row) => ({
         ...row,
         label: 'date' in row ? row.date : row.month,
@@ -61,17 +62,26 @@ const activityData = computed(() => {
 });
 
 const maxActivityFeed = computed(() => {
-    if (activityData.value.length === 0) return 0;
+    if (activityData.value.length === 0) {
+        return 0;
+    }
+
     return Math.max(...activityData.value.map(d => d.feed));
 });
 
 const maxActivityHarvest = computed(() => {
-    if (activityData.value.length === 0) return 0;
+    if (activityData.value.length === 0) {
+        return 0;
+    }
+
     return Math.max(...activityData.value.map(d => d.harvest));
 });
 
 function getBarHeight(val: number, max: number) {
-    if (max === 0 || val === 0) return '0%';
+    if (max === 0 || val === 0) {
+        return '0%';
+    }
+
     return `${Math.max(2, (val / max) * 100)}%`;
 }
 </script>
